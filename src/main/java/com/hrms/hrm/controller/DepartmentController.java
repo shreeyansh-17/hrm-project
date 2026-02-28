@@ -6,16 +6,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import com.hrms.hrm.model.Department;
 
 import java.util.List;
 
-@RestController("/department")
+@RestController
+@RequestMapping("/department")
 public class DepartmentController {
     @Autowired
     DepartmentService deptservice;
@@ -24,7 +22,6 @@ public class DepartmentController {
     public List<Department> findAll() {
         return deptservice.getDepartments();
     }
-
 
 
 
@@ -39,5 +36,25 @@ public class DepartmentController {
         }
     }
 
+    @PutMapping("/update/{id}")
+    public ResponseEntity<?> updateDepartment(@PathVariable long id,@RequestBody Department department) {
+        try{
+            Department dept = deptservice.updateDepartment(id,department);
+            return new ResponseEntity<>(dept,HttpStatus.OK);
+        }
+        catch (Exception e){
+            return new ResponseEntity<>(e.getMessage(),HttpStatus.NOT_FOUND);
+        }
+    }
+
+    @DeleteMapping("/delete/{id}")
+    public ResponseEntity<?> deleteDepartment(@PathVariable long id) {
+        Department existing = deptservice.getByID(id);
+
+        if(existing != null){
+            deptservice.removeDepartment(id);
+            return new ResponseEntity<>("deleted successfully",HttpStatus.OK);
+        }
+        else return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+    }
 }
-//

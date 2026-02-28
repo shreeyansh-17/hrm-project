@@ -41,8 +41,4 @@ public class EmployeeService {
         return emprepo.save(emp);
     }
 
-//
-//    public List<Employee> findByname(String keyword) {
-//        return emprepo.findByName(keyword);
-//    }
 }

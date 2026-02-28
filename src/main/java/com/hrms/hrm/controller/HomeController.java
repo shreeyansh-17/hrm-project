@@ -1,4 +1,4 @@
-package com.hrms.hrm;
+package com.hrms.hrm.controller;
 
 
 import org.springframework.web.bind.annotation.GetMapping;
